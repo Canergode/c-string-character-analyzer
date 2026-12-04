@@ -1,0 +1,61 @@
+#include <stdio.h>
+
+int countUppercase(char text[])
+{
+    int uppercase_count = 0;
+
+    for(int i = 0;text[i] != '\0';i++)
+    {
+        if(text[i] >= 'A' && text[i] <= 'Z')
+        {
+            uppercase_count++;
+        }
+    }
+    return uppercase_count;
+}
+
+int countLowercase(char text[])
+{
+    int lowercase_count = 0;
+
+    for(int i = 0;text[i] != '\0';i++)
+    {
+        if(text[i] >= 'a' && text[i] <= 'z')
+        {
+            lowercase_count++;
+        }
+    }
+    return lowercase_count;
+}
+
+int countDigits(char text[])
+{
+    int digits = 0;
+
+    for(int i = 0;text[i] != '\0';i++)
+    {
+        if(text[i] >= '0' && text[i] <= '9')
+        {
+            digits++;
+        }
+    }
+    return digits;
+}
+
+int main()
+{
+    char text[] = "Hello2026WORLD";
+    int uppercase_result;
+    int lowercase_result;
+    int digit_result;
+
+    uppercase_result = countUppercase(text);
+    lowercase_result = countLowercase(text);
+    digit_result = countDigits(text);
+
+    printf("Uppercase letters:%d\n",uppercase_result);
+    printf("Lowercase letters:%d\n",lowercase_result);
+    printf("Digits:%d\n",digit_result);
+
+    return 0;
+}
